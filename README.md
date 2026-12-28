@@ -22,4 +22,10 @@ A single capability (block/editablecontenthtml:editcontent) drives which role an
 roles will anyway have the capability of editing passing through the usual block paramters edition
 form. 
 
-Those super-editors might lock the ocntent, thus avoiding sub-editors to change it any more.  
+Those super-editors might lock the ocntent, thus avoiding sub-editors to change it any more.
+
+2025011400 (X.X.0001) : Coding style: the PSR12 operator spacing rules are now disabled at the top of the PHP files, as string concatenations are
+written without spaces. No functional change.
+Coding style: the header docblock of the PHP files is now followed by a single blank line.
+Coding style: useless MOODLE_INTERNAL checks are removed from the PHP files that only declare a class.
+Coding style: MOODLE_INTERNAL checks are added or moved before the first instruction of the included PHP files.
