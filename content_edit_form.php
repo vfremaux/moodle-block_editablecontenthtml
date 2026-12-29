@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Content edit form of the block_editablecontenthtml plugin.
+ *
  * @package     block_editablecontenthtml
- * @category    blocks
  * @author      Valery Fremaux <valery.fremaux@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2012 Valery Fremaux (http://www.ethnoinformatique.fr)
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -26,28 +28,41 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require($CFG->libdir.'/formslib.php');
 
+/**
+ * EditableContentHtmlEditForm class.
+ */
 class EditableContentHtmlEditForm extends moodleform {
 
+    /** @var object Block. */
     protected $block;
+    /** @var array Editoroptions. */
     public $editoroptions;
 
+    /**
+     * Constructor.
+     * @param object $block
+     */
     public function __construct(&$block) {
         $this->block = $block;
         parent::__construct();
     }
 
+    /**
+     * Form definition.
+     */
     public function definition() {
         global $COURSE;
 
         $maxbytes = $COURSE->maxbytes; // TODO: add some setting.
-        $this->editoroptions = array('trusttext' => true,
+        $this->editoroptions = ['trusttext' => true,
                                      'subdirs' => false,
                                      'maxfiles' => EDITOR_UNLIMITED_FILES,
                                      'maxbytes' => $maxbytes,
-                                     'context' => $this->block->context);
+                                     'context' => $this->block->context];
         $mform =& $this->_form;
 
         $mform->addElement('hidden', 'id');
@@ -63,6 +78,11 @@ class EditableContentHtmlEditForm extends moodleform {
         $this->add_action_buttons();
     }
 
+    /**
+     * Set data.
+     * @param array $defaults
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     */
     public function set_data($defaults) {
 
         if (!empty($this->block->config) && is_object($this->block->config)) {
@@ -81,7 +101,7 @@ class EditableContentHtmlEditForm extends moodleform {
             }
             $defaults->config_text['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
                                                                      'block_editablecontenthtml', 'content', 0,
-                                                                     array('subdirs' => true), $currenttext);
+                                                                     ['subdirs' => true], $currenttext);
             $defaults->config_text['itemid'] = $draftideditor;
             $defaults->config_text['format'] = @$this->block->config->format;
         } else {

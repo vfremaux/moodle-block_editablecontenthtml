@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Backup editablecontenthtml block task of the block_editablecontenthtml plugin.
+ *
  * @package    block_editablecontenthtml
  * @subpackage backup-moodle2
  * @copyright  2003 onwards Eloy Lafuente (stronk7) {@link http://stronk7.com}
@@ -33,22 +35,41 @@
  */
 class backup_editablecontenthtml_block_task extends backup_block_task {
 
+    /**
+     * Define my settings.
+     */
     protected function define_my_settings() {
     }
 
+    /**
+     * Define my steps.
+     */
     protected function define_my_steps() {
     }
 
+    /**
+     * Get fileareas.
+     * @return array
+     */
     public function get_fileareas() {
-        return array('content');
+        return ['content'];
     }
 
+    /**
+     * Get configdata encoded attributes.
+     * @return array
+     */
     public function get_configdata_encoded_attributes() {
-        return array('text'); // We need to encode some attrs in configdata
+        return ['text']; // We need to encode some attrs in configdata.
     }
 
-    static public function encode_content_links($content) {
-        return $content; // No special encoding of links
+    /**
+     * Encode content links.
+     * @param mixed $content
+     * @return mixed
+     */
+    public static function encode_content_links($content) {
+        return $content; // No special encoding of links.
     }
 }
 

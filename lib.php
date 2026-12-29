@@ -18,7 +18,6 @@
  * Form for editing HTML block instances.
  *
  * @package    block_editablecontenthtml
- * @category   blocks
  * @copyright  2012 Valery Fremaux (http://www.ethnoinformatique.fr)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,15 +25,26 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * This function is not implemented in this plugin, but is needed to mark
  * the vf documentation custom volume availability.
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function block_editablecontenthtml_supports_feature($feature) {
     assert(1);
 }
 
+/**
+ * Block editablecontenthtml pluginfile.
+ * @param object $course
+ * @param mixed $birecordorcm
+ * @param string $context
+ * @param mixed $filearea
+ * @param array $args
+ * @param mixed $forcedownload
+ */
 function block_editablecontenthtml_pluginfile($course, $birecordorcm, $context, $filearea, $args, $forcedownload) {
 
     if ($context->contextlevel != CONTEXT_BLOCK) {

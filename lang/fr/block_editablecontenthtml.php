@@ -18,7 +18,6 @@
  * Form for editing HTML block instances.
  *
  * @package    block_editablecontenthtml
- * @category   blocks
  * @copyright  2012 Valery Fremaux (http://www.ethnoinformatique.fr)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,22 +27,20 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 // Capabilities.
+
+$string['blockname'] = 'Bloc HTML Editable';
+$string['configcontent'] = 'Contenu';
+$string['configlockcontent'] = 'Verrouiller le contenu';
+$string['configtitle'] = 'Titre';
+$string['contentislocked'] = 'Désolé, mais le contenu de ce bloc est verouillé. Il n\'est pas possible de le modifier actuellment.';
+$string['editablecontenthtml'] = 'Bloc HTML Editable';
 $string['editablecontenthtml:addinstance'] = 'Ajouter un bloc "Html Editable"';
 $string['editablecontenthtml:editcontent'] = 'Changer le contenu';
 $string['editablecontenthtml:myaddinstance'] = 'Ajouter un bloc "Html Editable" à Ma page';
-
-// Privacy
-$string['privacy:metadata'] = 'Le bloc Contenu HTML Editable ne détient directement aucune donnée relative aux utilisateurs.';
-
-$string['blockname'] = 'Bloc HTML Editable';
+$string['editcontent'] = 'Editer le contenu';
+$string['errorbadblockinstance'] = 'Instance de bloc invalide';
+$string['leaveblanktohide'] = 'Laisser vide pour cacher';
+$string['newhtmlblock'] = 'Nouveau bloc HTML éditable';
 $string['pluginname'] = 'Bloc HTML Editable';
 $string['pluginname_help'] = 'Pour afficher du contenu modifiable sur le cours (selon capacités utilisateur). ';
-$string['editablecontenthtml'] = 'Bloc HTML Editable';
-$string['configtitle'] = 'Titre';
-$string['configcontent'] = 'Contenu';
-$string['configlockcontent'] = 'Verrouiller le contenu';
-$string['leaveblanktohide'] = 'Laisser vide pour cacher';
-$string['editcontent'] = 'Editer le contenu';
-$string['contentislocked'] = 'Désolé, mais le contenu de ce bloc est verouillé. Il n\'est pas possible de le modifier actuellment.';
-$string['newhtmlblock'] = 'Nouveau bloc HTML éditable';
-$string['errorbadblockinstance'] = 'Instance de bloc invalide';
+$string['privacy:metadata'] = 'Le bloc Contenu HTML Editable ne détient directement aucune donnée relative aux utilisateurs.';

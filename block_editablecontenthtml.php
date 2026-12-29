@@ -15,39 +15,64 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Main class of the block_editablecontenthtml plugin.
+ *
  * @package     block_editablecontenthtml
- * @category    blocks
  * @author     Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2012 Valery Fremaux (http://www.ethnoinformatique.fr)
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
+/**
+ * Block editablecontenthtml class.
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class block_editablecontenthtml extends block_base {
 
+    /**
+     * Standard initialization.
+     */
     public function init() {
         $this->title = get_string('pluginname', 'block_editablecontenthtml');
     }
 
+    /**
+     * Where the block can be added.
+     * @return array
+     */
     public function applicable_formats() {
-        return array('all' => true);
+        return ['all' => true];
     }
 
+    /**
+     * Instance specialization.
+     */
     public function specialization() {
         $defaulttitle = format_string(get_string('newhtmlblock', 'block_editablecontenthtml'));
         $this->title = !empty($this->config->title) ? format_string($this->config->title) : $defaulttitle;
     }
 
+    /**
+     * Tells if several instances are allowed on a page.
+     * @return bool
+     */
     public function instance_allow_multiple() {
         return true;
     }
 
+    /**
+     * Block content.
+     * @return mixed
+     */
     public function get_content() {
         global $CFG, $USER, $COURSE;
 
-        require_once($CFG->libdir . '/filelib.php');
+        require_once($CFG->libdir.'/filelib.php');
 
         if ($this->content !== null) {
             return $this->content;
@@ -85,7 +110,7 @@ class block_editablecontenthtml extends block_base {
         $streditcontent = get_string('editcontent', 'block_editablecontenthtml');
 
         if (has_capability('block/editablecontenthtml:editcontent', $context, $USER->id) && !@$this->config->lockcontent) {
-            $params = array('id' => $this->instance->id, 'course' => $COURSE->id);
+            $params = ['id' => $this->instance->id, 'course' => $COURSE->id];
             $linkurl = new moodle_url('/blocks/editablecontenthtml/edit.php', $params);
             $this->content->footer = '<a href="'.$linkurl.'">'.$streditcontent.'</a>';
         } else {
@@ -110,11 +135,10 @@ class block_editablecontenthtml extends block_base {
             $config->lockcontent = false;
         }
 
-        $context = context_block::instance($this->instance->id);
         if (is_array($data->text) &&  array_key_exists('itemid', $data->text)) {
             // Only if returns from config.
             $config->text = file_save_draft_area_files($data->text['itemid'], $this->context->id, 'block_editablecontenthtml',
-                    'content', 0, array('subdirs' => true), $data->text['text']);
+                    'content', 0, ['subdirs' => true], $data->text['text']);
         } else {
             $config->text = $data->text;
         }
@@ -125,12 +149,20 @@ class block_editablecontenthtml extends block_base {
         parent::instance_config_save($config, $nolongerused);
     }
 
+    /**
+     * Instance delete.
+     * @return bool
+     */
     public function instance_delete() {
         $fs = get_file_storage();
         $fs->delete_area_files($this->context->id, 'block_editablecontenthtml');
         return true;
     }
 
+    /**
+     * Content is trusted.
+     * @return bool
+     */
     public function content_is_trusted() {
         global $SCRIPT;
 

@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Restore editablecontenthtml block task of the block_editablecontenthtml plugin.
+ *
  * @package   block_editablecontenthtml
  * @subpackage backup-moodle2
  * @copyright 2003 onwards Eloy Lafuente (stronk7) {@link http://stronk7.com}
@@ -24,6 +26,7 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -35,31 +38,53 @@ defined('MOODLE_INTERNAL') || die();
  */
 class restore_editablecontenthtml_block_task extends restore_block_task {
 
+    /**
+     * Define my settings.
+     */
     protected function define_my_settings() {
     }
 
+    /**
+     * Define my steps.
+     */
     protected function define_my_steps() {
     }
 
+    /**
+     * Get fileareas.
+     * @return array
+     */
     public function get_fileareas() {
-        return array('content');
+        return ['content'];
     }
 
+    /**
+     * Get configdata encoded attributes.
+     * @return array
+     */
     public function get_configdata_encoded_attributes() {
-        return array('text'); // We need to encode some attrs in configdata
+        return ['text']; // We need to encode some attrs in configdata.
     }
 
-    static public function define_decode_contents() {
+    /**
+     * Define decode contents.
+     * @return mixed
+     */
+    public static function define_decode_contents() {
 
-        $contents = array();
+        $contents = [];
 
         $contents[] = new restore_editablecontenthtml_block_decode_content('block_instances', 'configdata', 'block_instance');
 
         return $contents;
     }
 
-    static public function define_decode_rules() {
-        return array();
+    /**
+     * Define decode rules.
+     * @return array
+     */
+    public static function define_decode_rules() {
+        return [];
     }
 }
 
@@ -67,31 +92,47 @@ class restore_editablecontenthtml_block_task extends restore_block_task {
  * Specialised restore_decode_content provider that unserializes the configdata
  * field, to serve the configdata->text content to the restore_decode_processor
  * packaging it back to its serialized form after process
+ * @SuppressWarnings(PHPMD.LongClassName)
  */
 class restore_editablecontenthtml_block_decode_content extends restore_decode_content {
 
-    protected $configdata; // Temp storage for unserialized configdata
+    /** @var mixed Configdata. */
+    protected $configdata; // Temp storage for unserialized configdata.
 
+    /**
+     * Get iterator.
+     * @return mixed
+     */
     protected function get_iterator() {
         global $DB;
 
-        // Build the SQL dynamically here
-        $fieldslist = 't.' . implode(', t.', $this->fields);
+        // Build the SQL dynamically here.
+        $fieldslist = 't.'.implode(', t.', $this->fields);
         $sql = "SELECT t.id, $fieldslist
-                  FROM {" . $this->tablename . "} t
+                  FROM {".$this->tablename."} t
                   JOIN {backup_ids_temp} b ON b.newitemid = t.id
                  WHERE b.backupid = ?
                    AND b.itemname = ?
                    AND t.blockname = 'editablecontenthtml'";
-        $params = array($this->restoreid, $this->mapping);
+        $params = [$this->restoreid, $this->mapping];
         return ($DB->get_recordset_sql($sql, $params));
     }
 
+    /**
+     * Preprocess field.
+     * @param mixed $field
+     * @return mixed
+     */
     protected function preprocess_field($field) {
-        $this->configdata = unserialize(base64_decode($field));
+        $this->configdata = unserialize_object(base64_decode($field));
         return isset($this->configdata->text) ? $this->configdata->text : '';
     }
 
+    /**
+     * Postprocess field.
+     * @param mixed $field
+     * @return mixed
+     */
     protected function postprocess_field($field) {
         $this->configdata->text = $field;
         return base64_encode(serialize($this->configdata));

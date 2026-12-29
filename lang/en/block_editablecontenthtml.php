@@ -18,7 +18,6 @@
  * Form for editing HTML block instances.
  *
  * @package    block_editablecontenthtml
- * @category   blocks
  * @copyright  2012 Valery Fremaux (http://www.ethnoinformatique.fr)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,22 +26,19 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$string['editablecontenthtml:addinstance'] = 'Can add an instance';
-$string['editablecontenthtml:myaddinstance'] = 'Can add an instance to My Page';
-$string['editablecontenthtml:editcontent'] = 'Can change content';
-
-// Privacy
-$string['privacy:metadata'] = 'The Editable Content HTML block does not directly store any personal data about any user.';
-
 $string['blockname'] = 'Editable HTML Block';
-$string['pluginname'] = 'Editable HTML Block';
-$string['pluginname_help'] = 'A block that prints content that can be modified by users having adequate capabilities in course.';
-$string['editablecontenthtml'] = 'Editable HTML Block';
-$string['configtitle'] = 'Title';
 $string['configcontent'] = 'Content';
 $string['configlockcontent'] = 'Lock content';
-$string['leaveblanktohide'] = 'leave blanck to hide';
-$string['editcontent'] = 'Edit content';
+$string['configtitle'] = 'Title';
 $string['contentislocked'] = 'Sorry, but the configuration of this block has locked the content. You cannot change it any more.';
-$string['newhtmlblock'] = 'New editable HTML Block';
+$string['editablecontenthtml'] = 'Editable HTML Block';
+$string['editablecontenthtml:addinstance'] = 'Can add an instance';
+$string['editablecontenthtml:editcontent'] = 'Can change content';
+$string['editablecontenthtml:myaddinstance'] = 'Can add an instance to My Page';
+$string['editcontent'] = 'Edit content';
 $string['errorbadblockinstance'] = 'Bad block instance ID';
+$string['leaveblanktohide'] = 'leave blanck to hide';
+$string['newhtmlblock'] = 'New editable HTML Block';
+$string['pluginname'] = 'Editable HTML Block';
+$string['pluginname_help'] = 'A block that prints content that can be modified by users having adequate capabilities in course.';
+$string['privacy:metadata'] = 'The Editable Content HTML block does not directly store any personal data about any user.';

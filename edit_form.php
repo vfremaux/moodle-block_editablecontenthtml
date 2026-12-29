@@ -18,7 +18,6 @@
  * Form for editing HTML block instances.
  *
  * @package    block_editablecontenthtml
- * @category   blocks
  * @copyright  2012 Valery Fremaux
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,8 +26,15 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Block editablecontenthtml edit form class.
+ */
 class block_editablecontenthtml_edit_form extends block_edit_form {
 
+    /**
+     * Specific definition.
+     * @param mixed $mform
+     */
     protected function specific_definition($mform) {
         // Fields for editing HTML block title and contents.
         $mform->addElement('header', 'configheader', get_string('blocksettings', 'block'));
@@ -40,11 +46,16 @@ class block_editablecontenthtml_edit_form extends block_edit_form {
         $mform->setType('config_lockcontent', PARAM_INT);
         $mform->setDefault('config_lockcontent', 0);
 
-        $editoroptions = array('maxfiles' => EDITOR_UNLIMITED_FILES, 'noclean' => true, 'context' => $this->block->context);
+        $editoroptions = ['maxfiles' => EDITOR_UNLIMITED_FILES, 'noclean' => true, 'context' => $this->block->context];
         $mform->addElement('editor', 'config_text', get_string('configcontent', 'block_editablecontenthtml'), null, $editoroptions);
         $mform->setType('config_text', PARAM_RAW); // XSS is prevented when printing the block contents and serving files.
     }
 
+    /**
+     * Set data.
+     * @param array $defaults
+     * @param array $files
+     */
     public function set_data($defaults, &$files = null) {
         if (!empty($this->block->config) && is_object($this->block->config)) {
             if (is_array($this->block->config->text)) {
@@ -60,7 +71,7 @@ class block_editablecontenthtml_edit_form extends block_edit_form {
             }
             $defaults->config_text['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
                                                                      'block_editablecontenthtml', 'content', 0,
-                                                                     array('subdirs' => true), $currenttext);
+                                                                     ['subdirs' => true], $currenttext);
             $defaults->config_text['itemid'] = $draftideditor;
             $defaults->config_text['format'] = @$this->block->config->format;
         } else {

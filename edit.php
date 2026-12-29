@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Edit of the block_editablecontenthtml plugin.
+ *
  * @package     block_editablecontenthtml
- * @category    blocks
  * @author      Valery Fremaux <valery.fremaux@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2012 Valery Fremaux (http://www.ethnoinformatique.fr)
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -31,14 +33,14 @@ require_once($CFG->dirroot.'/blocks/editablecontenthtml/content_edit_form.php');
 $courseid = required_param('course', PARAM_INT);
 $id = required_param('id', PARAM_INT);
 
-$PAGE->set_url(new moodle_url('/blocks/editablecontenthtml/edit.php', array('course' => $courseid, 'id' => $id)));
+$PAGE->set_url(new moodle_url('/blocks/editablecontenthtml/edit.php', ['course' => $courseid, 'id' => $id]));
 
-if (!$instance = $DB->get_record('block_instances', array('id' => $id))) {
-    print_error('errorbadblockinstance', 'block_editablecontenthtml');
+if (!$instance = $DB->get_record('block_instances', ['id' => $id])) {
+    throw new moodle_exception('errorbadblockinstance', 'block_editablecontenthtml');
 }
 
-if (!$course = $DB->get_record('course', array('id' => $courseid))) {
-    print_error('invalidcourseid');
+if (!$course = $DB->get_record('course', ['id' => $courseid])) {
+    throw new moodle_exception('invalidcourseid');
 }
 
 // Security.
@@ -53,7 +55,7 @@ $mform = new EditableContentHtmlEditForm($theblock);
 
 if ($mform->is_cancelled()) {
     if ($course->id != SITEID) {
-        redirect(new moodle_url('/course/view.php', array('id' => $courseid)));
+        redirect(new moodle_url('/course/view.php', ['id' => $courseid]));
     } else {
         redirect($CFG->wwwroot.'/index.php');
     }
@@ -83,7 +85,7 @@ if ($data = $mform->get_data()) {
     }
 
     if ($courseid != SITEID) {
-        redirect(new moodle_url('/course/view.php', array('id' => $course->id)));
+        redirect(new moodle_url('/course/view.php', ['id' => $course->id]));
     } else {
         redirect($CFG->wwwroot.'/index.php');
     }
@@ -110,7 +112,7 @@ $data->text = @$theblock->config->text;
 if (!empty($theblock->config->lockcontent)) {
     echo $OUTPUT->box(get_string('contentislocked', 'block_editablecontenthtml'));
     echo '<br/>';
-    echo $OUTPUT->continue_button(new moodle_url('/course/view.php', array('id' => $courseid)));
+    echo $OUTPUT->continue_button(new moodle_url('/course/view.php', ['id' => $courseid]));
 } else {
     $mform->set_data($data);
     $mform->display();
