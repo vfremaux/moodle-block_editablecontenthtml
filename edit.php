@@ -63,15 +63,28 @@ if ($mform->is_cancelled()) {
 
 if ($data = $mform->get_data()) {
     if (empty($theblock->config->lockcontent)) {
-
         $draftideditor = file_get_submitted_draft_itemid('config_text');
-        $data->config_text = file_save_draft_area_files($draftideditor, $blockcontext->id, 'block_editablecontenthtml',
-                                                        'content', 0, $mform->editoroptions, $data->config_text['text']);
+        $data->config_text = file_save_draft_area_files(
+            $draftideditor,
+            $blockcontext->id,
+            'block_editablecontenthtml',
+            'content',
+            0,
+            $mform->editoroptions,
+            $data->config_text['text']
+        );
         $data->config_text_editor['text'] = $data->config_text;
         $data->config_text_editor['format'] = FORMAT_MOODLE;
 
-        $config = file_postupdate_standard_editor($data, 'config_text', $mform->editoroptions, $blockcontext,
-                                                  'block_editablecontenthtml', 'content', 0);
+        $config = file_postupdate_standard_editor(
+            $data,
+            'config_text',
+            $mform->editoroptions,
+            $blockcontext,
+            'block_editablecontenthtml',
+            'content',
+            0
+        );
 
         if (!isset($theblock->config)) {
             $theblock->config = new StdClass();

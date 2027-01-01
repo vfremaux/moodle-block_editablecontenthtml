@@ -30,7 +30,6 @@
  * Block editablecontenthtml edit form class.
  */
 class block_editablecontenthtml_edit_form extends block_edit_form {
-
     /**
      * Specific definition.
      * @param mixed $mform
@@ -69,9 +68,15 @@ class block_editablecontenthtml_edit_form extends block_edit_form {
             } else {
                 $currenttext = $text;
             }
-            $defaults->config_text['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
-                                                                     'block_editablecontenthtml', 'content', 0,
-                                                                     ['subdirs' => true], $currenttext);
+            $defaults->config_text['text'] = file_prepare_draft_area(
+                $draftideditor,
+                $this->block->context->id,
+                'block_editablecontenthtml',
+                'content',
+                0,
+                ['subdirs' => true],
+                $currenttext
+            );
             $defaults->config_text['itemid'] = $draftideditor;
             $defaults->config_text['format'] = @$this->block->config->format;
         } else {

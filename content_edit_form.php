@@ -36,7 +36,6 @@ require($CFG->libdir.'/formslib.php');
  * EditableContentHtmlEditForm class.
  */
 class EditableContentHtmlEditForm extends moodleform {
-
     /** @var object Block. */
     protected $block;
     /** @var array Editoroptions. */
@@ -99,9 +98,15 @@ class EditableContentHtmlEditForm extends moodleform {
             } else {
                 $currenttext = $text;
             }
-            $defaults->config_text['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
-                                                                     'block_editablecontenthtml', 'content', 0,
-                                                                     ['subdirs' => true], $currenttext);
+            $defaults->config_text['text'] = file_prepare_draft_area(
+                $draftideditor,
+                $this->block->context->id,
+                'block_editablecontenthtml',
+                'content',
+                0,
+                ['subdirs' => true],
+                $currenttext
+            );
             $defaults->config_text['itemid'] = $draftideditor;
             $defaults->config_text['format'] = @$this->block->config->format;
         } else {

@@ -34,7 +34,6 @@
  * TODO: Finish phpdocs
  */
 class backup_editablecontenthtml_block_task extends backup_block_task {
-
     /**
      * Define my settings.
      */
@@ -72,4 +71,3 @@ class backup_editablecontenthtml_block_task extends backup_block_task {
         return $content; // No special encoding of links.
     }
 }
-

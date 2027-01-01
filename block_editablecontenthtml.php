@@ -33,7 +33,6 @@
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class block_editablecontenthtml extends block_base {
-
     /**
      * Standard initialization.
      */
@@ -78,21 +77,27 @@ class block_editablecontenthtml extends block_base {
             return $this->content;
         }
 
-        $filteropt = new stdClass;
+        $filteropt = new stdClass();
         $filteropt->overflowdiv = true;
         if ($this->content_is_trusted()) {
             // Fancy html allowed only on course, category and system blocks.
             $filteropt->noclean = true;
         }
 
-        $this->content = new stdClass;
+        $this->content = new stdClass();
         $this->content->footer = '';
 
         if (isset($this->config->text)) {
             // Rewrite url.
             $text = $this->config->text;
-            $text = file_rewrite_pluginfile_urls($text, 'pluginfile.php', $this->context->id,
-                                                 'block_editablecontenthtml', 'content', null);
+            $text = file_rewrite_pluginfile_urls(
+                $text,
+                'pluginfile.php',
+                $this->context->id,
+                'block_editablecontenthtml',
+                'content',
+                null
+            );
             /*
              * Default to FORMAT_HTML which is what will have been used before the
              * editor was properly implemented for the block.
@@ -137,8 +142,15 @@ class block_editablecontenthtml extends block_base {
 
         if (is_array($data->text) &&  array_key_exists('itemid', $data->text)) {
             // Only if returns from config.
-            $config->text = file_save_draft_area_files($data->text['itemid'], $this->context->id, 'block_editablecontenthtml',
-                    'content', 0, ['subdirs' => true], $data->text['text']);
+            $config->text = file_save_draft_area_files(
+                $data->text['itemid'],
+                $this->context->id,
+                'block_editablecontenthtml',
+                'content',
+                0,
+                ['subdirs' => true],
+                $data->text['text']
+            );
         } else {
             $config->text = $data->text;
         }

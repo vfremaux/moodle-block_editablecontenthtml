@@ -37,7 +37,6 @@ defined('MOODLE_INTERNAL') || die();
  * TODO: Finish phpdocs
  */
 class restore_editablecontenthtml_block_task extends restore_block_task {
-
     /**
      * Define my settings.
      */
@@ -95,7 +94,6 @@ class restore_editablecontenthtml_block_task extends restore_block_task {
  * @SuppressWarnings(PHPMD.LongClassName)
  */
 class restore_editablecontenthtml_block_decode_content extends restore_decode_content {
-
     /** @var mixed Configdata. */
     protected $configdata; // Temp storage for unserialized configdata.
 
